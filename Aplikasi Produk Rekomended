@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Product Curator - Rekomendasi Produk Berkualitas Terjamin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 25%, #ff6b35 50%, #1a1a1a 75%, #0a0a0a 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .top-banner {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.9) 0%, rgba(0, 0, 0, 0.9) 100%);
+            color: white;
+            text-align: center;
+            padding: 8px 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            border: 1px solid rgba(255, 107, 53, 0.2);
+        }
+
+        .header h1 {
+            background: linear-gradient(45deg, #ff6b35, #000000, #ff6b35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 3.2em;
+            margin-bottom: 12px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .header .subtitle {
+            font-size: 1.3em;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .header .description {
+            color: #666;
+            font-size: 1.1em;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .stats-bar {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: 800;
+            background: linear-gradient(45deg, #ff6b35, #000000);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: #666;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: -320px;
+            top: 0;
+            width: 320px;
+            height: 100vh;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid rgba(255, 107, 53, 0.2);
+            box-shadow: 4px 0 24px rgba(0,0,0,0.15);
+            z-index: 1000;
+            transition: left 0.3s ease;
+            overflow-y: auto;
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .sidebar-header {
+            padding: 25px;
+            border-bottom: 1px solid rgba(255, 107, 53, 0.2);
+            background: linear-gradient(135deg, #ff6b35, #000000);
+        }
+
+        .sidebar-header h3 {
+            color: white;
+            font-size: 1.3em;
+            font-weight: 700;
+        }
+
+        .category-nav {
+            padding: 20px 0;
+        }
+
+        .nav-category {
+            margin-bottom: 8px;
+        }
+
+        .nav-category-title {
+            padding: 15px 25px;
+            font-weight: 600;
+            color: #333;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-category-title:hover {
+            background: rgba(255, 107, 53, 0.1);
+            border-left-color: #ff6b35;
+        }
+
+        .nav-category-title.active {
+            background: rgba(255, 107, 53, 0.15);
+            border-left-color: #ff6b35;
+            color: #ff6b35;
+        }
+
+        .nav-subcategories {
+            display: none;
+            background: rgba(0, 0, 0, 0.02);
+        }
+
+        .nav-subcategories.active {
+            display: block;
+        }
+
+        .nav-subcategory {
+            padding: 12px 50px;
+            color: #666;
+            cursor: pointer;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-subcategory:hover {
+            background: rgba(255, 107, 53, 0.08);
+            color: #ff6b35;
+            border-left-color: #ff6b35;
+        }
+
+        .nav-subcategory.active {
+            background: rgba(255, 107, 53, 0.12);
+            color: #ff6b35;
+            border-left-color: #ff6b35;
+            font-weight: 600;
+        }
+
+        .menu-toggle {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1001;
+            background: linear-gradient(45deg, #ff6b35, #000000);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 20px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .menu-toggle:hover {
+            transform: scale(1.05);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .main-content {
+            transition: margin-left 0.3s ease;
+        }
+
+        .filter-bar {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-group label {
+            font-weight: 600;
+            color: #333;
+            font-size: 0.95em;
+        }
+
+        .filter-select {
+            padding: 8px 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            background: white;
+            font-size: 14px;
+            min-width: 150px;
+            transition: border-color 0.3s ease;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: #ff6b35;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 200px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 45px 12px 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #ff6b35;
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255, 107, 53, 0.1);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            border-color: rgba(255, 107, 53, 0.3);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: linear-gradient(45deg, #ff6b35, #000000);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .product-image-container {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.7));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+
+        .product-info {
+            padding: 25px;
+        }
+
+        .product-name {
+            font-size: 1.1em;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 8px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            line-height: 1.4;
+        }
+
+        .product-specs {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 12px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            line-height: 1.4;
+        }
+
+        .product-price {
+            font-size: 1.3em;
+            font-weight: 800;
+            color: #ff6b35;
+            margin-bottom: 15px;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .stars {
+            color: #ffa500;
+            font-size: 16px;
+        }
+
+        .rating-text {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .platform-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .platform-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .platform-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .platform-btn:hover::before {
+            left: 100%;
+        }
+
+        .platform-btn.shopee {
+            background: linear-gradient(45deg, #ff6b35, #e55a2b);
+            color: white;
+        }
+
+        .platform-btn.shopee:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+        }
+
+        .platform-btn.tiktok {
+            background: linear-gradient(45deg, #000000, #333333);
+            color: white;
+        }
+
+        .platform-btn.tiktok:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .platform-btn.disabled {
+            background: linear-gradient(45deg, #cccccc, #aaaaaa) !important;
+            color: #888888 !important;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .platform-icon {
+            margin-right: 8px;
+            font-size: 16px;
+        }
+
+        .admin-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 16px 48px rgba(0,0,0,0.12);
+            border: 1px solid rgba(255, 107, 53, 0.2);
+        }
+
+        .admin-panel h3 {
+            color: #333;
+            font-size: 1.4em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 0.95em;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 12px 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #ff6b35;
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #ff6b35, #000000);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(45deg, #333333, #666666);
+            color: white;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin: 40px 0;
+        }
+
+        .empty-state-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            .header h1 {
+                font-size: 2.2em;
+            }
+
+            .stats-bar {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .filter-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                min-width: unset;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .platform-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-banner">
+        🏆 Platform Kurasi Produk Premium - Hanya Produk Berkualitas Tinggi yang Telah Teruji
+    </div>
+
+    <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+
+    <div class="overlay" onclick="toggleSidebar()"></div>
+
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3>📂 Kategori Produk</h3>
+        </div>
+        <div class="category-nav" id="categoryNav">
+            <!-- Navigation akan di-generate di sini -->
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="container">
+            <div class="header">
+                <h1>🏆 Premium Product Curator</h1>
+                <div class="subtitle">Platform Rekomendasi Produk Berkualitas Terjamin</div>
+                <div class="description">
+                    Setiap produk di sini telah melalui proses kurasi ketat dan pengujian langsung. 
+                    Kami hanya merekomendasikan produk-produk yang benar-benar berkualitas tinggi dan terbukti memberikan value terbaik.
+                </div>
+            </div>
+
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <div class="stat-number" id="totalProducts">0</div>
+                    <div class="stat-label">Produk Terkurasi</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="totalCategories">12</div>
+                    <div class="stat-label">Kategori</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">5.0</div>
+                    <div class="stat-label">Rating Rata-rata</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Jaminan Kualitas</div>
+                </div>
+            </div>
+
+            <div class="admin-panel">
+                <h3>⚙️ Panel Administrasi Produk</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Kategori Utama:</label>
+                        <select id="mainCategory">
+                            <!-- Options akan di-generate -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Sub Kategori:</label>
+                        <select id="subCategory">
+                            <!-- Options akan di-generate -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Link Produk Shopee:</label>
+                        <input type="url" id="shopeeLink" placeholder="https://shopee.co.id/product-name">
+                    </div>
+                    <div class="form-group">
+                        <label>Link Produk TikTok Shop:</label>
+                        <input type="url" id="tiktokLink" placeholder="https://www.tiktok.com/@shop/product">
+                    </div>
+                    <div class="form-group">
+                        <label>Nama Produk:</label>
+                        <input type="text" id="productName" placeholder="Akan terisi otomatis dari scraping">
+                    </div>
+                    <div class="form-group">
+                        <label>Harga:</label>
+                        <input type="text" id="productPrice" placeholder="Akan terisi otomatis">
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Spesifikasi/Deskripsi:</label>
+                        <textarea id="productSpecs" placeholder="Detail spesifikasi produk akan diisi otomatis dari scraping"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Rating (1-5):</label>
+                        <select id="productRating">
+                            <option value="5">⭐⭐⭐⭐⭐ (5.0)</option>
+                            <option value="4.5">⭐⭐⭐⭐⭐ (4.5)</option>
+                            <option value="4">⭐⭐⭐⭐☆ (4.0)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn-primary" onclick="addProduct()">
+                        <span id="addProductText">➕ Tambah Produk</span>
+                    </button>
+                    <button class="btn-primary btn-secondary" onclick="syncFromGoogleSheets()">
+                        <span id="syncText">🔄 Sync dari Google Sheets</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <label>Kategori:</label>
+                    <select class="filter-select" id="filterCategory">
+                        <option value="">Semua Kategori</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Harga:</label>
+                    <select class="filter-select" id="filterPrice">
+                        <option value="">Semua Harga</option>
+                        <option value="0-100000">< Rp 100rb</option>
+                        <option value="100000-500000">Rp 100rb - 500rb</option>
+                        <option value="500000-1000000">Rp 500rb - 1jt</option>
+                        <option value="1000000-5000000">Rp 1jt - 5jt</option>
+                        <option value="5000000-999999999">> Rp 5jt</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Rating:</label>
+                    <select class="filter-select" id="filterRating">
+                        <option value="">Semua Rating</option>
+                        <option value="5">⭐⭐⭐⭐⭐ (5.0)</option>
+                        <option value="4">⭐⭐⭐⭐☆ (4.0+)</option>
+                    </select>
+                </div>
+                <div class="search-box">
+                    <input type="text" class="search-input" id="searchInput" placeholder="Cari produk berkualitas...">
+                    <span class="search-icon">🔍</span>
+                </div>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- Products akan di-render di sini -->
+            </div>
+
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <div class="empty-state-icon">📦</div>
+                <h3>Belum ada produk di kategori ini</h3>
+                <p>Produk berkualitas tinggi sedang dalam proses kurasi</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced category structure dengan sub-kategori yang lebih dalam
+        const categoryStructure = {
+            elektronik: {
+                title: "📱 Elektronik",
+                subcategories: {
+                    smartphone: {
+                        title: "Smartphone & Tablet",
+                        items: ["iPhone", "Samsung Galaxy", "Xiaomi", "OPPO", "Vivo", "iPad", "Android Tablet"]
+                    },
+                    laptop: {
+                        title: "Laptop & Komputer",
+                        items: ["MacBook", "Gaming Laptop", "Business Laptop", "Ultrabook", "Desktop PC", "All-in-One"]
+                    },
+                    audio: {
+                        title: "Audio & Video",
+                        items: ["Wireless Earbuds", "Headphone Premium", "Speaker Bluetooth", "Soundbar", "Home Theater"]
+                    },
+                    gaming: {
+                        title: "Gaming & Console",
+                        items: ["PlayStation", "Xbox", "Nintendo Switch", "Gaming Chair", "Gaming Keyboard", "Gaming Mouse"]
+                    },
+                    accessories: {
+                        title: "Aksesoris Elektronik",
+                        items: ["Power Bank", "Wireless Charger", "Cable Premium", "Phone Case", "Screen Protector"]
+                    }
+                }
+            },
+            fashion: {
+                title: "👔 Fashion & Style",
+                subcategories: {
+                    pria: {
+                        title: "Fashion Pria",
+                        items: ["Kemeja Premium", "Celana Formal", "Jaket & Blazer", "Sepatu Formal", "Tas Kerja"]
+                    },
+                    wanita: {
+                        title: "Fashion Wanita",
+                        items: ["Dress Elegant", "Blouse & Atasan", "Rok & Celana", "High Heels", "Handbag Premium"]
+                    },
+                    sepatu: {
+                        title: "Sepatu & Sandal",
+                        items: ["Sneakers Premium", "Sepatu Formal", "Sepatu Olahraga", "Sandal Branded", "Boots"]
+                    },
+                    accessories: {
+                        title: "Aksesoris Fashion",
+                        items: ["Jam Tangan", "Perhiasan", "Kacamata", "Topi & Cap", "Dompet Premium"]
+                    }
+                }
+            },
+            kecantikan: {
+                title: "💄 Beauty & Care",
+                subcategories: {
+                    skincare: {
+                        title: "Perawatan Kulit",
+                        items: ["Serum Premium", "Moisturizer", "Cleanser", "Sunscreen", "Anti-Aging"]
+                    },
+                    makeup: {
+                        title: "Makeup & Kosmetik",
+                        items: ["Foundation Premium", "Lipstick Matte", "Eyeshadow Palette", "Mascara Waterproof", "Blush & Bronzer"]
+                    },
+                    haircare: {
+                        title: "Perawatan Rambut",
+                        items: ["Shampoo Premium", "Hair Treatment", "Hair Styling", "Hair Dryer Professional", "Straightener"]
+                    },
+                    fragrance: {
+                        title: "Parfum & Fragrance",
+                        items: ["Parfum Import", "Body Mist", "Essential Oil", "Cologne Premium", "Room Fragrance"]
+                    }
+                }
+            },
+            rumah: {
+                title: "🏠 Home & Living",
+                subcategories: {
+                    furniture: {
+                        title: "Furniture Premium",
+                        items: ["Sofa & Kursi", "Meja & Rak", "Tempat Tidur", "Lemari & Storage", "Furniture Outdoor"]
+                    },
+                    dekorasi: {
+                        title: "Dekorasi Rumah",
+                        items: ["Wall Art", "Lampu Hias", "Tanaman Hias", "Karpet Premium", "Cermin Dekoratif"]
+                    },
+                    peralatan: {
+                        title: "Peralatan Rumah",
+                        items: ["Kitchen Appliances", "Vacuum Cleaner", "Air Purifier", "Water Heater", "Smart Home"]
+                    },
+                    dapur: {
+                        title: "Dapur & Masak",
+                        items: ["Cookware Set", "Kitchen Tools", "Blender Premium", "Rice Cooker", "Coffee Maker"]
+                    }
+                }
+            },
+            olahraga: {
+                title: "⚽ Sports & Fitness",
+                subcategories: {
+                    fitness: {
+                        title: "Fitness & Gym",
+                        items: ["Home Gym Equipment", "Yoga Mat Premium", "Dumbbell Set", "Treadmill", "Fitness Tracker"]
+                    },
+                    outdoor: {
+                        title: "Olahraga Outdoor",
+                        items: ["Sepeda Premium", "Camping Gear", "Hiking Equipment", "Water Sports", "Golf Equipment"]
+                    },
+                    apparel: {
+                        title: "Pakaian Olahraga",
+                        items: ["Sportswear Premium", "Running Shoes", "Gym Clothes", "Swimwear", "Athletic Accessories"]
+                    }
+                }
+            },
+            otomotif: {
+                title: "🚗 Otomotif",
+                subcategories: {
+                    interior: {
+                        title: "Interior Mobil",
+                        items: ["Car Seat Cover", "Dashboard Camera", "Car Audio", "Phone Holder", "Car Organizer"]
+                    },
+                    exterior: {
+                        title: "Eksterior & Perawatan",
+                        items: ["Car Wax Premium", "Tire Care", "Car Wash Tools", "Body Protection", "Car Polish"]
+                    },
+                    accessories: {
+                        title: "Aksesoris Mobil",
+                        items: ["Car Charger", "Emergency Kit", "Car Tools", "Air Freshener", "Security System"]
+                    }
+                }
+            }
+        };
+
+        // Database produk dengan struktur yang lebih lengkap
+        let products = {};
+        let filteredProducts = [];
+        let currentFilter = {
+            category: '',
+            price: '',
+            rating: '',
+            search: ''
+        };
+
+        // Initialize category structure
+        function initializeProductDatabase() {
+            for (let catKey in categoryStructure) {
+                products[catKey] = {};
+                for (let subKey in categoryStructure[catKey].subcategories) {
+                    products[catKey][subKey] = [];
+                }
+            }
+
+            // Add sample premium products
+            products.elektronik.smartphone.push({
+                id: 'prod_001',
+                name: 'iPhone 15 Pro Max 256GB Natural Titanium',
+                price: 'Rp 18.999.000',
+                originalPrice: 'Rp 19.999.000',
+                specs: 'A17 Pro chip, 48MP Camera System, Action Button, USB-C, Titanium Design',
+                platforms: {
+                    shopee: 'https://shopee.co.id/iphone-15-pro-max',
+                    tiktok: 'https://www.tiktok.com/@shop/iphone-15-pro-max'
+                },
+                image: 'https://via.placeholder.com/400x300/1a1a1a/ffffff?text=iPhone+15+Pro+Max',
+                rating: 5.0,
+                reviews: 1247,
+                badge: 'PREMIUM',
+                category: 'elektronik',
+                subcategory: 'smartphone',
+                addedDate: new Date().toISOString()
+            });
+
+            products.fashion.sepatu.push({
+                id: 'prod_002',
+                name: 'Nike Air Jordan 1 Retro High OG Chicago',
+                price: 'Rp 2.899.000',
+                originalPrice: 'Rp 3.199.000',
+                specs: 'Premium Leather Upper, Air Cushioning, Iconic Chicago Colorway, Size 40-45',
+                platforms: {
+                    shopee: 'https://shopee.co.id/nike-air-jordan-1-chicago',
+                    tiktok: null
+                },
+                image: 'https://via.placeholder.com/400x300/ff6b35/ffffff?text=Air+Jordan+1',
+                rating: 4.8,
+                reviews: 856,
+                badge: 'LIMITED',
+                category: 'fashion',
+                subcategory: 'sepatu',
+                addedDate: new Date().toISOString()
+            });
+
+            updateStats();
+        }
+
+        // Generate navigation
+        function generateNavigation() {
+            const categoryNav = document.getElementById('categoryNav');
+            const filterCategory = document.getElementById('filterCategory');
+            const mainCategory = document.getElementById('mainCategory');
+            
+            categoryNav.innerHTML = '';
+            filterCategory.innerHTML = '<option value="">Semua Kategori</option>';
+            mainCategory.innerHTML = '';
+
+            for (let catKey in categoryStructure) {
+                const category = categoryStructure[catKey];
+                
+                // Sidebar navigation
+                const navCategoryDiv = document.createElement('div');
+                navCategoryDiv.className = 'nav-category';
+                
+                const navCategoryTitle = document.createElement('div');
+                navCategoryTitle.className = 'nav-category-title';
+                navCategoryTitle.onclick = () => toggleNavCategory(catKey);
+                navCategoryTitle.innerHTML = `
+                    <span>${category.title}</span>
+                    <span id="nav-toggle-${catKey}">▼</span>
+                `;
+                
+                const navSubcategories = document.createElement('div');
+                navSubcategories.className = 'nav-subcategories';
+                navSubcategories.id = `nav-subcategories-${catKey}`;
+                
+                for (let subKey in category.subcategories) {
+                    const subcat = category.subcategories[subKey];
+                    const navSubcategory = document.createElement('div');
+                    navSubcategory.className = 'nav-subcategory';
+                    navSubcategory.onclick = () => filterByCategory(catKey, subKey);
+                    navSubcategory.textContent = subcat.title;
+                    navSubcategories.appendChild(navSubcategory);
+                }
+                
+                navCategoryDiv.appendChild(navCategoryTitle);
+                navCategoryDiv.appendChild(navSubcategories);
+                categoryNav.appendChild(navCategoryDiv);
+
+                // Filter dropdown
+                const filterOption = document.createElement('option');
+                filterOption.value = catKey;
+                filterOption.textContent = category.title;
+                filterCategory.appendChild(filterOption);
+
+                // Main category dropdown
+                const mainOption = document.createElement('option');
+                mainOption.value = catKey;
+                mainOption.textContent = category.title;
+                mainCategory.appendChild(mainOption);
+            }
+
+            updateSubCategories();
+        }
+
+        // Toggle navigation category
+        function toggleNavCategory(categoryKey) {
+            const subcategories = document.getElementById(`nav-subcategories-${categoryKey}`);
+            const toggle = document.getElementById(`nav-toggle-${categoryKey}`);
+            const categoryTitle = document.querySelector(`.nav-category-title[onclick*="${categoryKey}"]`);
+            
+            if (subcategories.classList.contains('active')) {
+                subcategories.classList.remove('active');
+                toggle.textContent = '▼';
+                categoryTitle.classList.remove('active');
+            } else {
+                // Close other categories
+                document.querySelectorAll('.nav-subcategories.active').forEach(el => {
+                    el.classList.remove('active');
+                    el.parentNode.querySelector('.nav-category-title').classList.remove('active');
+                });
+                document.querySelectorAll('[id^="nav-toggle-"]').forEach(el => {
+                    el.textContent = '▼';
+                });
+
+                subcategories.classList.add('active');
+                toggle.textContent = '▲';
+                categoryTitle.classList.add('active');
+            }
+        }
+
+        // Update subcategories dropdown
+        function updateSubCategories() {
+            const mainCat = document.getElementById('mainCategory').value;
+            const subCatSelect = document.getElementById('subCategory');
+            
+            subCatSelect.innerHTML = '<option value="">Pilih Sub Kategori</option>';
+            
+            if (mainCat && categoryStructure[mainCat]) {
+                const subcats = categoryStructure[mainCat].subcategories;
+                for (let key in subcats) {
+                    const option = document.createElement('option');
+                    option.value = key;
+                    option.textContent = subcats[key].title;
+                    subCatSelect.appendChild(option);
+                }
+            }
+        }
+
+        // Auto-scrape product info from Shopee link
+        async function autoScrapeProductInfo() {
+            const shopeeLink = document.getElementById('shopeeLink').value;
+            if (!shopeeLink || !shopeeLink.includes('shopee')) return;
+
+            // Simulate scraping (in real implementation, this would call a scraping API)
+            document.getElementById('productName').value = 'Loading...';
+            document.getElementById('productPrice').value = 'Loading...';
+            document.getElementById('productSpecs').value = 'Loading...';
+
+            // Simulate API delay
+            setTimeout(() => {
+                // Mock scraped data
+                const mockData = {
+                    name: extractProductNameFromURL(shopeeLink),
+                    price: 'Rp ' + (Math.floor(Math.random() * 5000000) + 100000).toLocaleString('id-ID'),
+                    specs: 'Spesifikasi produk berkualitas tinggi dengan fitur premium dan garansi resmi'
+                };
+
+                document.getElementById('productName').value = mockData.name;
+                document.getElementById('productPrice').value = mockData.price;
+                document.getElementById('productSpecs').value = mockData.specs;
+            }, 2000);
+        }
+
+        function extractProductNameFromURL(url) {
+            try {
+                const parts = url.split('/');
+                const productPart = parts[parts.length - 1] || parts[parts.length - 2];
+                return productPart.split('-').slice(0, 5).join(' ')
+                    .replace(/[^a-zA-Z0-9\s]/g, '')
+                    .replace(/\b\w/g, l => l.toUpperCase());
+            } catch {
+                return 'Produk Premium';
+            }
+        }
+
+        // Add new product
+        function addProduct() {
+            const mainCat = document.getElementById('mainCategory').value;
+            const subCat = document.getElementById('subCategory').value;
+            const name = document.getElementById('productName').value;
+            const price = document.getElementById('productPrice').value;
+            const specs = document.getElementById('productSpecs').value;
+            const shopeeLink = document.getElementById('shopeeLink').value;
+            const tiktokLink = document.getElementById('tiktokLink').value;
+            const rating = parseFloat(document.getElementById('productRating').value);
+
+            if (!mainCat || !subCat || !name || (!shopeeLink && !tiktokLink)) {
+                alert('Mohon lengkapi data yang diperlukan!');
+                return;
+            }
+
+            const addBtn = document.querySelector('.btn-primary');
+            const addText = document.getElementById('addProductText');
+            
+            addText.innerHTML = '<div class="loading-spinner"></div>Menambahkan...';
+            addBtn.disabled = true;
+
+            setTimeout(() => {
+                const newProduct = {
+                    id: 'prod_' + Date.now(),
+                    name: name,
+                    price: price || 'Hubungi untuk harga',
+                    specs: specs || 'Produk berkualitas premium',
+                    platforms: {
+                        shopee: shopeeLink || null,
+                        tiktok: tiktokLink || null
+                    },
+                    image: generateProductImage(name),
+                    rating: rating,
+                    reviews: Math.floor(Math.random() * 1000) + 50,
+                    badge: rating >= 4.5 ? 'PREMIUM' : 'QUALITY',
+                    category: mainCat,
+                    subcategory: subCat,
+                    addedDate: new Date().toISOString()
+                };
+
+                if (!products[mainCat]) products[mainCat] = {};
+                if (!products[mainCat][subCat]) products[mainCat][subCat] = [];
+                
+                products[mainCat][subCat].push(newProduct);
+                
+                resetForm();
+                renderProducts();
+                updateStats();
+                
+                addText.innerHTML = '✅ Produk Berhasil Ditambahkan!';
+                setTimeout(() => {
+                    addText.innerHTML = '➕ Tambah Produk';
+                    addBtn.disabled = false;
+                }, 2000);
+                
+            }, 1500);
+        }
+
+        // Generate product image
+        function generateProductImage(name) {
+            const colors = ['1a1a1a', 'ff6b35', '333333', '666666', '2c3e50', '8e44ad'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            const shortName = name.substring(0, 15).replace(/\s+/g, '+');
+            return `https://via.placeholder.com/400x300/${randomColor}/ffffff?text=${shortName}`;
+        }
+
+        // Reset form
+        function resetForm() {
+            document.getElementById('productName').value = '';
+            document.getElementById('productPrice').value = '';
+            document.getElementById('productSpecs').value = '';
+            document.getElementById('shopeeLink').value = '';
+            document.getElementById('tiktokLink').value = '';
+            document.getElementById('productRating').value = '5';
+        }
+
+        // Sync from Google Sheets
+        async function syncFromGoogleSheets() {
+            const syncBtn = document.querySelector('.btn-secondary');
+            const syncText = document.getElementById('syncText');
+            
+            syncText.innerHTML = '<div class="loading-spinner"></div>Syncing dari Google Sheets...';
+            syncBtn.disabled = true;
+
+            try {
+                // Simulate Google Sheets API call
+                await new Promise(resolve => setTimeout(resolve, 3000));
+                
+                // Mock data from Google Sheets
+                const mockSheetData = [
+                    {
+                        name: 'MacBook Pro 14" M3 Pro 512GB Space Black',
+                        price: 'Rp 32.999.000',
+                        shopee_link: 'https://shopee.co.id/macbook-pro-14-m3-pro',
+                        tiktok_link: 'https://www.tiktok.com/@shop/macbook-pro-14',
+                        category: 'elektronik',
+                        subcategory: 'laptop',
+                        specs: 'M3 Pro chip, 14" Liquid Retina XDR display, 512GB SSD, 18GB RAM',
+                        rating: 5.0
+                    },
+                    {
+                        name: 'Sony WH-1000XM5 Wireless Noise Canceling Headphones',
+                        price: 'Rp 4.499.000',
+                        shopee_link: 'https://shopee.co.id/sony-wh1000xm5',
+                        tiktok_link: '',
+                        category: 'elektronik',
+                        subcategory: 'audio',
+                        specs: 'Industry-leading noise canceling, 30-hour battery, Touch controls',
+                        rating: 4.8
+                    }
+                ];
+
+                // Process data
+                mockSheetData.forEach(item => {
+                    addProductFromAPI(item);
+                });
+
+                syncText.innerHTML = `✅ Berhasil sync ${mockSheetData.length} produk!`;
+                setTimeout(() => {
+                    syncText.innerHTML = '🔄 Sync dari Google Sheets';
+                    syncBtn.disabled = false;
+                }, 2000);
+
+            } catch (error) {
+                syncText.innerHTML = '❌ Error saat sync';
+                setTimeout(() => {
+                    syncText.innerHTML = '🔄 Sync dari Google Sheets';
+                    syncBtn.disabled = false;
+                }, 2000);
+            }
+        }
+
+        // Add product from API
+        function addProductFromAPI(data) {
+            const newProduct = {
+                id: 'prod_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
+                name: data.name,
+                price: data.price,
+                specs: data.specs || 'Produk berkualitas premium',
+                platforms: {
+                    shopee: data.shopee_link || null,
+                    tiktok: data.tiktok_link || null
+                },
+                image: generateProductImage(data.name),
+                rating: data.rating || 4.5,
+                reviews: Math.floor(Math.random() * 1000) + 50,
+                badge: data.rating >= 4.5 ? 'PREMIUM' : 'QUALITY',
+                category: data.category,
+                subcategory: data.subcategory,
+                addedDate: new Date().toISOString()
+            };
+
+            if (!products[data.category]) products[data.category] = {};
+            if (!products[data.category][data.subcategory]) products[data.category][data.subcategory] = [];
+            
+            products[data.category][data.subcategory].push(newProduct);
+            renderProducts();
+            updateStats();
+        }
+
+        // Render products
+        function renderProducts() {
+            const productsGrid = document.getElementById('productsGrid');
+            const emptyState = document.getElementById('emptyState');
+            
+            let allProducts = [];
+            for (let cat in products) {
+                for (let subcat in products[cat]) {
+                    allProducts = allProducts.concat(products[cat][subcat]);
+                }
+            }
+
+            // Apply filters
+            filteredProducts = applyFilters(allProducts);
+
+            if (filteredProducts.length === 0) {
+                productsGrid.style.display = 'none';
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            productsGrid.style.display = 'grid';
+            emptyState.style.display = 'none';
+
+            productsGrid.innerHTML = filteredProducts.map(product => `
+                <div class="product-card">
+                    <div class="product-badge">${product.badge}</div>
+                    <div class="product-image-container">
+                        <img src="${product.image}" alt="${product.name}" class="product-image">
+                        <div class="product-overlay"></div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-specs">${product.specs}</div>
+                        <div class="product-price">${product.price}</div>
+                        <div class="product-rating">
+                            <div class="stars">${'⭐'.repeat(Math.floor(product.rating))}${product.rating % 1 ? '⭐' : ''}</div>
+                            <div class="rating-text">${product.rating} (${product.reviews} reviews)</div>
+                        </div>
+                        <div class="platform-buttons">
+                            ${product.platforms.shopee ? 
+                                `<a href="${product.platforms.shopee}" target="_blank" class="platform-btn shopee">
+                                    <span class="platform-icon">🛒</span>Shopee
+                                </a>` : 
+                                `<span class="platform-btn shopee disabled">
+                                    <span class="platform-icon">🛒</span>Shopee
+                                </span>`
+                            }
+                            ${product.platforms.tiktok ? 
+                                `<a href="${product.platforms.tiktok}" target="_blank" class="platform-btn tiktok">
+                                    <span class="platform-icon">🎵</span>TikTok
+                                </a>` : 
+                                `<span class="platform-btn tiktok disabled">
+                                    <span class="platform-icon">🎵</span>TikTok
+                                </span>`
+                            }
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Apply filters
+        function applyFilters(allProducts) {
+            return allProducts.filter(product => {
+                // Category filter
+                if (currentFilter.category && product.category !== currentFilter.category) {
+                    return false;
+                }
+
+                // Price filter
+                if (currentFilter.price) {
+                    const [min, max] = currentFilter.price.split('-').map(Number);
+                    const price = parseInt(product.price.replace(/[^\d]/g, ''));
+                    if (price < min || price > max) {
+                        return false;
+                    }
+                }
+
+                // Rating filter
+                if (currentFilter.rating) {
+                    const minRating = parseFloat(currentFilter.rating);
+                    if (product.rating < minRating) {
+                        return false;
+                    }
+                }
+
+                // Search filter
+                if (currentFilter.search) {
+                    const searchTerm = currentFilter.search.toLowerCase();
+                    const searchIn = `${product.name} ${product.specs}`.toLowerCase();
+                    if (!searchIn.includes(searchTerm)) {
+                        return false;
+                    }
+                }
+
+                return true;
+            });
+        }
+
+        // Filter by category
+        function filterByCategory(category, subcategory = '') {
+            currentFilter.category = category;
+            document.getElementById('filterCategory').value = category;
+            
+            // Update active nav states
+            document.querySelectorAll('.nav-subcategory').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            if (subcategory) {
+                document.querySelector(`.nav-subcategory[onclick*="${subcategory}"]`)?.classList.add('active');
+            }
+
+            renderProducts();
+            toggleSidebar(); // Close sidebar on mobile
+        }
+
+        // Update statistics
+        function updateStats() {
+            let totalProducts = 0;
+            for (let cat in products) {
+                for (let subcat in products[cat]) {
+                    totalProducts += products[cat][subcat].length;
+                }
+            }
+            document.getElementById('totalProducts').textContent = totalProducts;
+        }
+
+        // Toggle sidebar
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.querySelector('.overlay');
+            
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeProductDatabase();
+            generateNavigation();
+            renderProducts();
+
+            // Filter event listeners
+            document.getElementById('filterCategory').addEventListener('change', function() {
+                currentFilter.category = this.value;
+                renderProducts();
+            });
+
+            document.getElementById('filterPrice').addEventListener('change', function() {
+                currentFilter.price = this.value;
+                renderProducts();
+            });
+
+            document.getElementById('filterRating').addEventListener('change', function() {
+                currentFilter.rating = this.value;
+                renderProducts();
+            });
+
+            document.getElementById('searchInput').addEventListener('input', function() {
+                currentFilter.search = this.value;
+                renderProducts();
+            });
+
+            // Admin panel event listeners
+            document.getElementById('mainCategory').addEventListener('change', updateSubCategories);
+            document.getElementById('shopeeLink').addEventListener('blur', autoScrapeProductInfo);
+
+            // Close sidebar when clicking outside
+            document.addEventListener('click', function(e) {
+                const sidebar = document.getElementById('sidebar');
+                const menuToggle = document.querySelector('.menu-toggle');
+                
+                if (sidebar.classList.contains('active') && 
+                    !sidebar.contains(e.target) && 
+                    !menuToggle.contains(e.target)) {
+                    toggleSidebar();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
